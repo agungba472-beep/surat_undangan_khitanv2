@@ -93,12 +93,20 @@
             background: radial-gradient(circle at 35% 25%, #ffffff 0%, #f8fafc 75%, #e2e8f0 100%);
             color: #1a2942;
             border-radius: 50%;
-            width: 660px;
-            min-height: 660px;
+            width: 680px;
+            min-height: 680px;
             position: relative;
             left: 50%;
             transform: translateX(-50%);
             box-shadow: inset -18px -18px 45px rgba(15, 23, 42, 0.1), 0 0 55px rgba(255, 255, 255, 0.18);
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 5s linear infinite;
         }
 
         /* Glassmorphism Space Cards */
@@ -197,11 +205,8 @@
 </head>
 <body class="antialiased selection:bg-accent-orange selection:text-white relative no-scroll">
 
-    <!-- Background Music (Hidden) -->
-    <audio id="bg-music" loop>
-        <!-- Placeholder for background music. You can replace the src with a real audio URL -->
-        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-    </audio>
+    <!-- Background Music (Local file preloaded to prevent streaming drops) -->
+    <audio id="bg-music" src="music.mp3" preload="auto" loop playsinline></audio>
 
     <!-- ================= COVER PAGE ================= -->
     <div id="cover-page" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-space-dark stars-bg min-h-screen w-full text-center px-4">
@@ -283,7 +288,7 @@
                     
                     <div class="mt-2 reveal-right delay-150">
                         <p class="text-sm font-semibold text-gray-500 mb-1">Hormat kami</p>
-                        <p class="text-lg font-bold text-space-text">Bpk Yusuf & Ibu Ayu</p>
+                        <p class="text-base md:text-lg font-bold text-space-text leading-snug">Bpk. Yusuf &amp;<br>Ibu Ayu Ratna Suminar</p>
                     </div>
                 </div>
             </div>
@@ -311,13 +316,20 @@
                     </div>
                 </div>
 
+                <!-- Hiburan Card -->
+                <div class="space-card p-6 text-center border-t-4 border-t-purple-400">
+                    <div class="text-4xl mb-3 reveal-left">🥁</div>
+                    <p class="text-xs uppercase tracking-widest text-accent-orange font-semibold mb-1 reveal-right">Hiburan</p>
+                    <h3 class="font-bold text-xl text-white reveal-left delay-100">Drumband "Darusalamah"</h3>
+                </div>
+
                 <!-- Location Card -->
                 <div class="space-card p-6 text-center border-t-4 border-t-blue-400">
                     <div class="reveal-right">
                         <div class="text-4xl mb-3">📍</div>
                         <h3 class="font-bold text-xl text-white mb-2">Kediaman Keluarga</h3>
                     </div>
-                    <p class="text-sm text-gray-300 mb-4 leading-relaxed reveal-left delay-100">Jl. GG Bungbulang soklat RT 21 RW 06,<br>Soklat, Kec. Subang, Kabupaten Subang 41215</p>
+                    <p class="text-sm text-gray-300 mb-4 leading-relaxed reveal-left delay-100">Blok 3 Parenca, RT. 01/05, Desa Ciuyah,<br>Kecamatan Waled, Kabupaten Cirebon</p>
                     
                     <!-- Google Maps Iframe with 3D Flip from Behind -->
                     <div class="flip-scene w-full h-52 mb-5">
@@ -325,7 +337,7 @@
                             <!-- Front Face: Live Google Maps -->
                             <div class="flip-front rounded-xl overflow-hidden border-2 border-white/20 shadow-lg bg-space-dark">
                                 <iframe 
-                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126815.1973685601!2d107.6775685250965!3d-6.570183141505307!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e693b0cf4cbf03f%3A0x301e8f1fc28ba20!2sSubang%2C%20Subang%20Regency%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" 
+                                    src="https://maps.google.com/maps?q=Blok%20Parenca%2C%20Desa%20Ciuyah%2C%20Kecamatan%20Waled%2C%20Kabupaten%20Cirebon&t=&z=15&ie=UTF8&iwloc=&output=embed" 
                                     width="100%" 
                                     height="100%" 
                                     style="border:0;" 
@@ -343,7 +355,7 @@
                     </div>
 
                     <div class="reveal-right delay-100">
-                        <a href="https://maps.app.goo.gl/1RLJ7jTNuEDAeTdm7?g_st=aw" target="_blank" class="inline-block bg-accent-orange text-white px-6 py-3 rounded-full text-base font-bold hover:bg-orange-500 transition-colors shadow-[0_0_15px_rgba(251,146,60,0.4)]">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Blok+3+Parenca+RT+01+05+Desa+Ciuyah+Kecamatan+Waled+Kabupaten+Cirebon" target="_blank" class="inline-block bg-accent-orange text-white px-6 py-3 rounded-full text-base font-bold hover:bg-orange-500 transition-colors shadow-[0_0_15px_rgba(251,146,60,0.4)]">
                             Buka Google Maps
                         </a>
                     </div>
@@ -383,9 +395,9 @@
                 Wassalamu'alaikum Warahmatullahi Wabarakatuh
             </p>
             
-            <div class="inline-block border-t border-b border-white/20 py-4 px-8 mt-4 reveal-left delay-150">
+            <div class="inline-block border-t border-b border-white/20 py-4 px-6 md:px-8 mt-4 reveal-left delay-150">
                 <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Kami yang berbahagia</p>
-                <h3 class="font-bold text-white text-xl">Keluarga Bpk. Yusuf & Ibu Ayu</h3>
+                <h3 class="font-bold text-white text-lg md:text-xl leading-snug">Keluarga Bpk. Yusuf &amp;<br>Ibu Ayu Ratna Suminar</h3>
             </div>
         </section>
         
@@ -397,12 +409,22 @@
         </div>
     </main>
 
+    <!-- Tombol Kontrol Musik Mengambang -->
+    <button id="music-toggle" onclick="toggleMusic()" aria-label="Kontrol Musik" class="fixed bottom-5 left-5 w-12 h-12 rounded-full bg-space-dark/90 border-2 border-accent-orange text-white flex items-center justify-center shadow-[0_0_15px_rgba(251,146,60,0.5)] z-[60] transition-opacity duration-300 opacity-0 pointer-events-none focus:outline-none">
+        <span id="music-icon" class="text-xl animate-spin-slow">🎵</span>
+    </button>
+
     <!-- Roket yang akan terbang ke atas saat di scroll -->
     <div id="scroll-rocket" class="fixed bottom-5 right-5 text-5xl z-[60] transition-transform duration-100 ease-out opacity-0 pointer-events-none">🚀</div>
 
     <!-- ================= JAVASCRIPT LOGIC ================= -->
     <script>
-        // 1. Parse URL parameters to get Guest Name
+        // --- Audio State & Memory Preloader (Mencegah musik tiba-tiba putus / hilang) ---
+        let invitationOpened = false;
+        let userWantsMusic = true;
+        let cachedMusicBlobUrl = null;
+
+        // 1. Parse URL parameters & Preload Music into RAM Blob
         document.addEventListener('DOMContentLoaded', () => {
             const urlParams = new URLSearchParams(window.location.search);
             const guestNameParam = urlParams.get('to');
@@ -413,13 +435,131 @@
             } else {
                 guestNameElement.textContent = "Bapak/Ibu/Saudara/i";
             }
+
+            // Pre-fetch file musik ke memori (Blob) saat di halaman cover agar pemutaran 100% stabil dari RAM
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic && window.location.protocol !== 'file:') {
+                fetch('music.mp3')
+                    .then(res => {
+                        if (!res.ok) throw new Error('Music fetch failed');
+                        return res.blob();
+                    })
+                    .then(blob => {
+                        cachedMusicBlobUrl = URL.createObjectURL(blob);
+                        // Jika musik belum mulai diputar (masih di halaman cover), langsung pasang Blob RAM
+                        if (bgMusic.paused && !invitationOpened) {
+                            bgMusic.src = cachedMusicBlobUrl;
+                            bgMusic.load();
+                        }
+                    })
+                    .catch(() => {
+                        // Tetap gunakan src="music.mp3" lokal bila fetch gagal
+                    });
+
+                // Bila streaming file sempat tersendat, pindahkan ke Blob RAM bila tersedia
+                ['error', 'stalled'].forEach(evt => {
+                    bgMusic.addEventListener(evt, () => {
+                        if (cachedMusicBlobUrl && bgMusic.src !== cachedMusicBlobUrl) {
+                            const pos = bgMusic.currentTime || 0;
+                            bgMusic.src = cachedMusicBlobUrl;
+                            bgMusic.currentTime = pos;
+                            if (invitationOpened && userWantsMusic) {
+                                safePlayMusic();
+                            }
+                        }
+                    });
+                });
+            }
         });
+
+        function updateMusicUI(isPlaying) {
+            const musicIcon = document.getElementById('music-icon');
+            if (!musicIcon) return;
+            if (isPlaying) {
+                musicIcon.textContent = '🎵';
+                musicIcon.classList.add('animate-spin-slow');
+            } else {
+                musicIcon.textContent = '🔇';
+                musicIcon.classList.remove('animate-spin-slow');
+            }
+        }
+
+        function safePlayMusic() {
+            const bgMusic = document.getElementById('bg-music');
+            if (!bgMusic || !userWantsMusic) return;
+
+            const playPromise = bgMusic.play();
+            if (playPromise !== undefined) {
+                playPromise
+                    .then(() => {
+                        updateMusicUI(true);
+                    })
+                    .catch(() => {
+                        updateMusicUI(false);
+                    });
+            }
+        }
+
+        function toggleMusic() {
+            const bgMusic = document.getElementById('bg-music');
+            if (!bgMusic) return;
+
+            if (bgMusic.paused) {
+                userWantsMusic = true;
+                safePlayMusic();
+            } else {
+                userWantsMusic = false;
+                bgMusic.pause();
+                updateMusicUI(false);
+            }
+        }
+
+        // Auto-resume bila musik terhenti karena pindah aplikasi/tab (mis. buka Google Maps) atau buffer stall
+        document.addEventListener('visibilitychange', () => {
+            const bgMusic = document.getElementById('bg-music');
+            if (!bgMusic) return;
+            if (!document.hidden && invitationOpened && userWantsMusic && bgMusic.paused) {
+                safePlayMusic();
+            }
+        });
+
+        window.addEventListener('focus', () => {
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic && invitationOpened && userWantsMusic && bgMusic.paused) {
+                safePlayMusic();
+            }
+        });
+
+        // Fallback unlock pada sentuhan layar bila browser sempat menahan autoplay
+        ['touchstart', 'click'].forEach(evt => {
+            document.addEventListener(evt, (e) => {
+                if (e.target && e.target.closest('#music-toggle')) return;
+                const bgMusic = document.getElementById('bg-music');
+                if (bgMusic && invitationOpened && userWantsMusic && bgMusic.paused) {
+                    safePlayMusic();
+                }
+            }, { passive: true });
+        });
+
+        // Watchdog ringan bila stream audio tiba-tiba pause/ended tanpa sengaja
+        setInterval(() => {
+            const bgMusic = document.getElementById('bg-music');
+            if (bgMusic && invitationOpened && userWantsMusic && !document.hidden && bgMusic.paused) {
+                safePlayMusic();
+            }
+        }, 3000);
 
         // 2. Open Invitation Logic (Hide cover page & Play Music)
         function openInvitation() {
+            invitationOpened = true;
+            userWantsMusic = true;
+
             const coverPage = document.getElementById('cover-page');
             const mainContent = document.getElementById('main-content');
             
+            // Putar musik langsung di dalam klik tombol user (penting untuk izin browser HP)
+            safePlayMusic();
+
             // Tampilkan konten utama terlebih dahulu di balik layar
             mainContent.style.display = 'block';
 
@@ -441,21 +581,18 @@
             setTimeout(() => {
                 coverPage.style.display = 'none';
                 
-                // Munculkan roket scroll
+                // Munculkan roket scroll & tombol kontrol musik
                 const scrollRocket = document.getElementById('scroll-rocket');
                 if (scrollRocket) {
                     scrollRocket.classList.remove('opacity-0');
                     scrollRocket.classList.add('opacity-100');
                 }
+                const musicToggle = document.getElementById('music-toggle');
+                if (musicToggle) {
+                    musicToggle.classList.remove('opacity-0', 'pointer-events-none');
+                    musicToggle.classList.add('opacity-100');
+                }
             }, 1000);
-
-            // Play background music
-            const bgMusic = document.getElementById('bg-music');
-            if (bgMusic) {
-                bgMusic.play().catch(error => {
-                    console.log("Autoplay prevented by browser:", error);
-                });
-            }
         }
 
         // 3. Countdown Timer Logic (Target: 27 Dec 2026, 09:00:00)
