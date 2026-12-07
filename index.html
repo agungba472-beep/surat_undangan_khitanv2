@@ -90,25 +90,15 @@
 
         /* The Giant White Moon Canvas */
         .moon-canvas {
-            background-color: #ffffff;
+            background: radial-gradient(circle at 35% 25%, #ffffff 0%, #f8fafc 75%, #e2e8f0 100%);
             color: #1a2942;
             border-radius: 50%;
-            width: 140vw;
-            height: 140vw;
-            max-width: 800px;
-            max-height: 800px;
-            margin: 0 auto;
+            width: 660px;
+            min-height: 660px;
             position: relative;
             left: 50%;
             transform: translateX(-50%);
-            box-shadow: inset -15px -15px 40px rgba(0,0,0,0.05), 0 0 50px rgba(255,255,255,0.1);
-        }
-
-        @media (min-width: 640px) {
-            .moon-canvas {
-                width: 600px;
-                height: 600px;
-            }
+            box-shadow: inset -18px -18px 45px rgba(15, 23, 42, 0.1), 0 0 55px rgba(255, 255, 255, 0.18);
         }
 
         /* Glassmorphism Space Cards */
@@ -142,25 +132,66 @@
             box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #fb923c, 0 0 40px #fb923c;
         }
 
-        /* Scroll Reveal Animation */
+        /* Scroll Reveal Animation (Left, Right & 3D Flip) */
         .reveal {
             opacity: 0;
             transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
         }
         .reveal-left {
             opacity: 0;
-            transform: translateX(-50px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+            transform: translateX(-75px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
         }
         .reveal-right {
             opacity: 0;
-            transform: translateX(50px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+            transform: translateX(75px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
         }
         .reveal.active, .reveal-left.active, .reveal-right.active {
             opacity: 1;
             transform: translate(0, 0);
+        }
+
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-150 { transition-delay: 0.15s; }
+        .delay-200 { transition-delay: 0.2s; }
+
+        /* 3D Flip from Behind for Google Maps */
+        .flip-scene {
+            perspective: 1200px;
+        }
+        .flip-card {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transform: rotateY(-180deg) scale(0.85);
+            opacity: 0;
+            transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+            will-change: transform, opacity;
+        }
+        .flip-scene.active .flip-card {
+            transform: rotateY(0deg) scale(1);
+            opacity: 1;
+        }
+        .flip-front {
+            width: 100%;
+            height: 100%;
+            transform: translateZ(1px);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-back {
+            position: absolute;
+            inset: 0;
+            transform: rotateY(180deg) translateZ(1px);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            pointer-events: none;
         }
     </style>
 </head>
@@ -222,28 +253,38 @@
             <div class="absolute top-32 left-8 text-4xl text-accent-orange z-20">✺</div>
 
             <!-- The Big White Moon -->
-            <div class="moon-canvas flex flex-col items-center justify-center p-12 text-center pt-24 pb-32">
-                <p class="text-lg md:text-xl font-bold tracking-widest text-space-text mb-6 uppercase">Walimatul Khitan</p>
-                
-                <h1 class="text-3xl md:text-4xl font-bold text-space-text mb-2">M. Nur Zhakaria</h1>
-                <p class="text-xl font-bold text-space-text mb-2">(Zhaki)</p>
-                
-                <div class="text-4xl font-bold text-accent-orange my-1">&</div>
-                
-                <h1 class="text-3xl md:text-4xl font-bold text-space-text mb-2 mt-2">M. Sidik Maulana</h1>
-                <p class="text-xl font-bold text-space-text mb-8">(Sidik)</p>
-                
-                <!-- Small red line / accent -->
-                <div class="w-1 absolute left-8 md:left-16 h-24 bg-red-400 rounded-full opacity-50"></div>
+            <div class="moon-canvas flex flex-col items-center justify-center">
+                <div class="w-[88vw] max-w-[400px] mx-auto flex flex-col items-center justify-center py-16 px-4 text-center relative z-10">
+                    <div class="reveal-left mb-5">
+                        <p class="inline-block bg-space-dark text-white border-2 border-accent-orange px-6 py-1.5 rounded-full text-base md:text-lg font-bold tracking-widest uppercase shadow-md">
+                            ✨ Walimatul Khitan ✨
+                        </p>
+                    </div>
+                    
+                    <div class="reveal-right delay-100">
+                        <h1 class="text-3xl md:text-4xl font-bold text-space-text mb-1">M. Nur Zhakaria</h1>
+                        <p class="text-xl font-bold text-space-text mb-1">(Zhaki)</p>
+                    </div>
+                    
+                    <div class="text-4xl font-bold text-accent-orange my-1 reveal-left delay-150">&</div>
+                    
+                    <div class="reveal-right delay-200 mb-6">
+                        <h1 class="text-3xl md:text-4xl font-bold text-space-text mb-1 mt-1">M. Sidik Maulana</h1>
+                        <p class="text-xl font-bold text-space-text">(Sidik)</p>
+                    </div>
+                    
+                    <!-- Small red line / accent -->
+                    <div class="w-1 absolute left-2 h-24 bg-red-400 rounded-full opacity-50"></div>
 
-                <div class="mb-8">
-                    <p class="text-2xl font-bold text-space-text uppercase tracking-wide">Minggu</p>
-                    <p class="text-2xl font-bold text-space-text uppercase tracking-wide">27 Desember 2026</p>
-                </div>
-                
-                <div class="mt-4">
-                    <p class="text-sm font-semibold text-gray-500 mb-1">Hormat kami</p>
-                    <p class="text-lg font-bold text-space-text">Bpk Yusuf & Ibu Ayu</p>
+                    <div class="mb-5 reveal-left delay-100">
+                        <p class="text-xl md:text-2xl font-bold text-space-text uppercase tracking-wide">Minggu</p>
+                        <p class="text-xl md:text-2xl font-bold text-space-text uppercase tracking-wide">27 Desember 2026</p>
+                    </div>
+                    
+                    <div class="mt-2 reveal-right delay-150">
+                        <p class="text-sm font-semibold text-gray-500 mb-1">Hormat kami</p>
+                        <p class="text-lg font-bold text-space-text">Bpk Yusuf & Ibu Ayu</p>
+                    </div>
                 </div>
             </div>
             
@@ -255,61 +296,77 @@
 
         <!-- Section 2: Event Details & Countdown -->
         <section class="py-12 px-6 relative z-10">
-            <div class="text-center mb-10 reveal">
+            <div class="text-center mb-10 reveal-left">
                 <h2 class="text-3xl font-bold text-white mb-2">Detail Misi 🌟</h2>
                 <div class="w-16 h-1 bg-accent-orange mx-auto rounded-full"></div>
             </div>
 
             <div class="space-y-6">
                 <!-- Date & Time Card -->
-                <div class="space-card p-6 text-center border-t-4 border-t-accent-orange reveal-left">
-                    <div class="text-4xl mb-3">⏰</div>
-                    <h3 class="font-bold text-xl text-white">Minggu, 27 Desember 2026</h3>
-                    <p class="text-base text-gray-300 mt-2 bg-white/10 inline-block px-4 py-1 rounded-full">09.00 WIB - Selesai</p>
+                <div class="space-card p-6 text-center border-t-4 border-t-accent-orange">
+                    <div class="text-4xl mb-3 reveal-right">⏰</div>
+                    <h3 class="font-bold text-xl text-white reveal-left">Minggu, 27 Desember 2026</h3>
+                    <div class="reveal-right delay-100">
+                        <p class="text-base text-gray-300 mt-2 bg-white/10 inline-block px-4 py-1 rounded-full">09.00 WIB - Selesai</p>
+                    </div>
                 </div>
 
                 <!-- Location Card -->
-                <div class="space-card p-6 text-center border-t-4 border-t-blue-400 reveal-right">
-                    <div class="text-4xl mb-3">📍</div>
-                    <h3 class="font-bold text-xl text-white mb-2">Kediaman Keluarga</h3>
-                    <p class="text-sm text-gray-300 mb-4 leading-relaxed">Jl. GG Bungbulang soklat RT 21 RW 06,<br>Soklat, Kec. Subang, Kabupaten Subang 41215</p>
+                <div class="space-card p-6 text-center border-t-4 border-t-blue-400">
+                    <div class="reveal-right">
+                        <div class="text-4xl mb-3">📍</div>
+                        <h3 class="font-bold text-xl text-white mb-2">Kediaman Keluarga</h3>
+                    </div>
+                    <p class="text-sm text-gray-300 mb-4 leading-relaxed reveal-left delay-100">Jl. GG Bungbulang soklat RT 21 RW 06,<br>Soklat, Kec. Subang, Kabupaten Subang 41215</p>
                     
-                    <!-- Google Maps Iframe -->
-                    <div class="w-full h-48 rounded-xl overflow-hidden mb-5 border-2 border-white/20">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126815.1973685601!2d107.6775685250965!3d-6.570183141505307!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e693b0cf4cbf03f%3A0x301e8f1fc28ba20!2sSubang%2C%20Subang%20Regency%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" 
-                            width="100%" 
-                            height="100%" 
-                            style="border:0;" 
-                            allowfullscreen="" 
-                            loading="lazy" 
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
+                    <!-- Google Maps Iframe with 3D Flip from Behind -->
+                    <div class="flip-scene w-full h-52 mb-5">
+                        <div class="flip-card">
+                            <!-- Front Face: Live Google Maps -->
+                            <div class="flip-front rounded-xl overflow-hidden border-2 border-white/20 shadow-lg bg-space-dark">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126815.1973685601!2d107.6775685250965!3d-6.570183141505307!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e693b0cf4cbf03f%3A0x301e8f1fc28ba20!2sSubang%2C%20Subang%20Regency%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" 
+                                    width="100%" 
+                                    height="100%" 
+                                    style="border:0;" 
+                                    allowfullscreen="" 
+                                    loading="lazy" 
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                            <!-- Back Face: Space Map Card Back seen while flipping from behind -->
+                            <div class="flip-back rounded-xl border-2 border-accent-orange/60 bg-gradient-to-br from-space-dark via-[#162a4d] to-space-dark flex flex-col items-center justify-center shadow-xl">
+                                <div class="text-5xl mb-2">🗺️</div>
+                                <p class="text-accent-orange font-bold tracking-widest uppercase text-sm">Koordinat Lokasi</p>
+                            </div>
+                        </div>
                     </div>
 
-                    <a href="https://maps.app.goo.gl/1RLJ7jTNuEDAeTdm7?g_st=aw" target="_blank" class="inline-block bg-accent-orange text-white px-6 py-3 rounded-full text-base font-bold hover:bg-orange-500 transition-colors shadow-[0_0_15px_rgba(251,146,60,0.4)]">
-                        Buka Google Maps
-                    </a>
+                    <div class="reveal-right delay-100">
+                        <a href="https://maps.app.goo.gl/1RLJ7jTNuEDAeTdm7?g_st=aw" target="_blank" class="inline-block bg-accent-orange text-white px-6 py-3 rounded-full text-base font-bold hover:bg-orange-500 transition-colors shadow-[0_0_15px_rgba(251,146,60,0.4)]">
+                            Buka Google Maps
+                        </a>
+                    </div>
                 </div>
             </div>
 
             <!-- Countdown Timer -->
-            <div class="mt-16 reveal">
-                <h3 class="text-center font-bold text-xl text-white mb-6">Hitung Mundur Peluncuran ⏳</h3>
+            <div class="mt-16">
+                <h3 class="text-center font-bold text-xl text-white mb-6 reveal-left">Hitung Mundur Peluncuran ⏳</h3>
                 <div class="flex justify-center gap-3 md:gap-4 text-center">
-                    <div class="space-card p-3 md:p-4 w-20 md:w-24 border border-white/20">
+                    <div class="space-card p-3 md:p-4 w-20 md:w-24 border border-white/20 reveal-left delay-100">
                         <div id="days" class="text-3xl font-bold text-accent-orange">00</div>
                         <div class="text-[10px] md:text-xs uppercase tracking-wider mt-1 text-gray-300">Hari</div>
                     </div>
-                    <div class="space-card p-3 md:p-4 w-20 md:w-24 border border-white/20">
+                    <div class="space-card p-3 md:p-4 w-20 md:w-24 border border-white/20 reveal-left">
                         <div id="hours" class="text-3xl font-bold text-accent-orange">00</div>
                         <div class="text-[10px] md:text-xs uppercase tracking-wider mt-1 text-gray-300">Jam</div>
                     </div>
-                    <div class="space-card p-3 md:p-4 w-20 md:w-24 border border-white/20">
+                    <div class="space-card p-3 md:p-4 w-20 md:w-24 border border-white/20 reveal-right">
                         <div id="minutes" class="text-3xl font-bold text-accent-orange">00</div>
                         <div class="text-[10px] md:text-xs uppercase tracking-wider mt-1 text-gray-300">Menit</div>
                     </div>
-                    <div class="space-card p-3 md:p-4 w-20 md:w-24 border border-white/20">
+                    <div class="space-card p-3 md:p-4 w-20 md:w-24 border border-white/20 reveal-right delay-100">
                         <div id="seconds" class="text-3xl font-bold text-accent-orange">00</div>
                         <div class="text-[10px] md:text-xs uppercase tracking-wider mt-1 text-gray-300">Detik</div>
                     </div>
@@ -318,15 +375,15 @@
         </section>
 
         <!-- Section 3: Closing -->
-        <section class="py-12 px-6 text-center relative z-10 reveal">
-            <p class="text-sm text-gray-300 mb-6 leading-relaxed bg-black/30 p-6 rounded-2xl border border-white/10">
+        <section class="py-12 px-6 text-center relative z-10">
+            <p class="text-sm text-gray-300 mb-6 leading-relaxed bg-black/30 p-6 rounded-2xl border border-white/10 reveal-left">
                 Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir serta memberikan doa restu agar putra kami menjadi anak yang sholeh.
             </p>
-            <p class="text-sm text-gray-400 mb-8">
+            <p class="text-sm text-gray-400 mb-8 reveal-right delay-100">
                 Wassalamu'alaikum Warahmatullahi Wabarakatuh
             </p>
             
-            <div class="inline-block border-t border-b border-white/20 py-4 px-8 mt-4">
+            <div class="inline-block border-t border-b border-white/20 py-4 px-8 mt-4 reveal-left delay-150">
                 <p class="text-xs text-gray-400 uppercase tracking-widest mb-2">Kami yang berbahagia</p>
                 <h3 class="font-bold text-white text-xl">Keluarga Bpk. Yusuf & Ibu Ayu</h3>
             </div>
@@ -374,6 +431,11 @@
             // Aktifkan scroll di halaman utama
             document.body.classList.remove('no-scroll');
             window.scrollTo(0,0);
+
+            // Aktifkan observer animasi setelah cover mulai terangkat agar animasi bagian atas terlihat jelas
+            setTimeout(() => {
+                initScrollReveal();
+            }, 400);
 
             // Hilangkan elemen sepenuhnya dari DOM setelah animasi (1 detik)
             setTimeout(() => {
@@ -441,27 +503,33 @@
             }
         });
 
-        // 5. Scroll Reveal Animasi (Memunculkan elemen dengan halus saat di scroll)
-        const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
-        
-        const revealCallback = (entries, observer) => {
-            entries.forEach(entry => {
-                // Jika elemen masuk ke dalam viewport (layar hp)
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        };
+        // 5. Scroll Reveal Animasi (Teks muncul dari kiri/kanan & Google Maps 3D flip dari belakang)
+        let revealInitialized = false;
+        function initScrollReveal() {
+            if (revealInitialized) return;
+            revealInitialized = true;
 
-        const revealOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15 // Animasi mulai saat 15% dari elemen terlihat
-        };
+            const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .flip-scene');
+            
+            const revealCallback = (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    } else {
+                        entry.target.classList.remove('active');
+                    }
+                });
+            };
 
-        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
-        
-        revealElements.forEach(el => revealObserver.observe(el));
+            const revealOptions = {
+                root: null,
+                rootMargin: '0px 0px -40px 0px',
+                threshold: 0.15
+            };
+
+            const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+            revealElements.forEach(el => revealObserver.observe(el));
+        }
     </script>
 </body>
 </html>
